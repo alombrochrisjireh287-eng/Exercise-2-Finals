@@ -1,0 +1,35 @@
+try:
+    # 1. Ask user for a short note and save it (write mode)
+    note = input("Enter a short note/message: ")
+
+    with open("notes.txt", "w") as file:
+        file.write(note + "\n")
+
+    print("\nNote saved successfully!")
+
+    # 2. Read the file and display content
+    print("\nReading file content...")
+    with open("notes.txt", "r") as file:
+        content = file.read()
+        print("Current Content:")
+        print(content)
+
+    # 3. Append new data
+    new_note = input("\nEnter another note to append: ")
+
+    with open("notes.txt", "a") as file:
+        file.write(new_note + "\n")
+
+    print("\nNew note added!")
+
+    # Display updated content
+    print("\nUpdated Content:")
+    with open("notes.txt", "r") as file:
+        updated_content = file.read()
+        print(updated_content)
+
+# 4. Error handling
+except FileNotFoundError:
+    print("Error: The file was not found.")
+except Exception as e:
+    print("An unexpected error occurred:", e)
